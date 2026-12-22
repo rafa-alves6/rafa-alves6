@@ -6,4 +6,4 @@
 - reach me at contact@rafaelalves.dev.br
 
 🎧 [My Last.fm Scrobbles](https://www.last.fm/user/dashhrafa)  
-📁 [My CV](https://github.com/rafa-alves6/rafa-alves6/blob/main/Rafael_Alves-1.pdf)
+📁 [My CV](https://curriculum.rafaelalves.dev.br/)
