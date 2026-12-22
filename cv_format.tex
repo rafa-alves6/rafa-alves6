@@ -1,123 +1,116 @@
 \documentclass[a4paper,10pt]{article}
-\usepackage[margin=0.5in,nofoot]{geometry}
-\usepackage{fontawesome5}
-\usepackage{hyperref}
+
+% ============================================================
+%  1. SEUS DADOS (edite aqui)
+% ============================================================
+\newcommand{\cvname}{Your Name}
+\newcommand{\cvtitle}{Target Job Title}            % use o título da vaga, se for verdadeiro
+\newcommand{\cvlocation}{City, State, Country}
+\newcommand{\cvphone}{+55 (00) 00000-0000}
+\newcommand{\cvemail}{you@example.com}
+\newcommand{\cvlinkedin}{linkedin.com/in/your-user} % sem https://
+\newcommand{\cvgithub}{github.com/your-user}        % sem https://
+
+% ============================================================
+%  2. LAYOUT (normalmente não precisa mexer)
+% ============================================================
+\usepackage{cmap}                 % texto do PDF legível por ATS
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\DisableLigatures{encoding = *, family = *}
+\usepackage[margin=0.5in]{geometry}
 \usepackage{titlesec}
+\usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\cvname{} - \cvtitle}, pdfauthor={\cvname}, colorlinks=true, urlcolor=blue}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    filecolor=blue,
-    urlcolor=blue,
-    citecolor=blue
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+% \entry{título}{datas}{empresa / subtítulo}{local}
+\newcommand{\entry}[4]{%
+    \textbf{#1} \hfill \textbf{#2}\\
+    \textit{#3} \hfill \textit{#4}\par
 }
+% \skill{categoria}{itens}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par}
+% \cert{nome}{emissor}{datas}
+\newcommand{\cert}[3]{\textbf{#1}, #2 \hfill #3\par}
+% \todo{...}: campo a preencher, em vermelho. Nenhum pode sobrar na versão final.
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
-\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{*1}{*1}
-
-\newcommand{\entry}[4]{
-    \noindent\textbf{#1} \hfill #2 \\
-    \noindent\textit{#3} \hfill \textit{#4} \\
-    \vspace{2pt}
-}
-
-\newcommand{\project}[2]{
-    \noindent\textbf{#1} \hfill #2 \\
-    \vspace{2pt}
-}
-
+% ============================================================
+%  3. CONTEÚDO
+%  Escape os caracteres especiais: \% \& \# \$ \_   (ex.: C\#, 30\%)
+% ============================================================
 \begin{document}
 
-\pagenumbering{gobble}
+\begin{center}
+    {\LARGE\bfseries \cvname}\\[3pt]
+    {\large \cvtitle}\\[4pt]
+    \cvlocation{} \textbar{} \cvphone{} \textbar{} \href{mailto:\cvemail}{\cvemail}\\[2pt]
+    \href{https://\cvlinkedin}{\cvlinkedin} \textbar{} \href{https://\cvgithub}{\cvgithub}
+\end{center}
 
-\noindent
-\begin{minipage}[t]{0.5\textwidth}
-\textbf{\Large RAFAEL ALVES}
+\section*{Professional Summary}
+% 2 a 3 linhas: quem você é + no que tem experiência + certificação ou diferencial
+\todo{Role} building \todo{type of system} in \todo{main languages} for \todo{type of company or client}. Experienced with \todo{3-4 skills from the job posting}. \todo{Certification or differentiator}.
 
-\vspace{0.4em}
+\section*{Professional Experience}
+\entry{\todo{Job Title}}{\todo{Mon YYYY} - Present}{\todo{Company} \textbar{} Client: \todo{Client or industry}}{\todo{Remote / City}}
+\vspace{2pt}
+\todo{One line of context: what the product does and its scale.}
+\begin{itemize}
+    % STAR em uma frase: verbo de ação + o que fez + como + resultado
+    \item Built \todo{feature} for \todo{context and scale} by \todo{how: technologies, integrations}, so \todo{result for users or the business}.
+    \item Reduced \todo{problem or metric} from \todo{X} to \todo{Y} by \todo{action}.
+    \item Designed \todo{API or component} used by \todo{number} \todo{teams or services}, enabling \todo{result}.
+    \item Delivered \todo{number} production releases in \todo{period}, writing \todo{number} automated tests with \todo{framework}.
+    \item Collaborated with \todo{number} \todo{engineers or teams} to \todo{shared goal}.
+    \item \textbf{Tech stack:} \todo{only what you used in this role}.
+\end{itemize}
 
-\noindent \faMapMarker ~ Aracaju, Sergipe, Brazil
-\end{minipage}%
-\begin{minipage}[t]{0.5\textwidth}
-\raggedleft
-{\color{black}} {\faPhone \space +55 (79) 99916-2489} \quad
-{\color{blue}} \href{mailto:rafaelalves7393@gmail.com}{\faEnvelope \space rafaelalves7393@gmail.com}
-
-\vspace{0.2em}
-
-{\color{blue}} \href{https://github.com/rafa-alves6}{\faGithub \space GitHub} \quad
-{\color{blue}} \href{https://www.linkedin.com/in/rafael-alves-bb0403302/}{\faLinkedin \space LinkedIn} \\
-\end{minipage}
-
-\vspace{0.5em}
-
-\section*{Professional Profile}
-\vspace{0.4em}
-\noindent Systems Development student with a strong foundation in Object-Oriented Design, SOLID principles, and Test-Driven Development, focused on the Java and Spring Boot ecosystem. Experienced in building clean, well-tested RESTful APIs, from data modeling and business logic to securing endpoints. Eager to join a collaborative, feedback-driven team to apply these practices to impactful, real-world software.
-
-\vspace{0.5em}
+% --- Outra experiência: copie o bloco, tire os % e preencha ---
+% \vspace{4pt}
+% \entry{Job Title}{Mon YYYY - Mon YYYY}{Company}{City}
+% \begin{itemize}
+%     \item ...
+% \end{itemize}
 
 \section*{Projects}
-\vspace{0.6em}
-\project{SmartMed API | \normalfont{\textit{Java, Spring Boot, Spring Security, TDD}}}{\textbf{April 2025}}
-\vspace{-1.6em}
+\entry{\todo{Project Name}}{\todo{Mon YYYY} - \todo{Mon YYYY}}{\todo{Your Role}}{Personal Project}
 \begin{itemize}
-\setlength\itemsep{-0.3em}
-    \item Developed a RESTful API to streamline patient management and appointment scheduling for medical clinics.
-    \item Applied \textbf{SOLID principles} and \textbf{Object-Oriented Design} to build a clean, maintainable, and scalable architecture.
-    \item Wrote unit and integration tests covering transactional operations, following \textbf{ACID fundamentals} and a \textbf{Test-Driven Development (TDD)} approach to ensure code quality and reliability.
-    \item Secured API endpoints with Spring Security, applying core application security practices.
-\end{itemize}
-
-\project{Banking System API | \normalfont{\textit{Python, Django, REST Framework}}}{\textbf{May 2024}}
-\vspace{-1.6em}
-\begin{itemize}
-\setlength\itemsep{-0.3em}
-    \item Designed and built a secure RESTful API to handle core banking operations, focusing on data integrity and business logic.
-    \item Modeled complex financial transactions and implemented endpoints for a seamless and secure user experience.
-    \item Collaborated using Git and GitHub for version control and code reviews.
-\end{itemize}
-
-
-\section*{Experience}
-\vspace{0.6em}
-\entry{Thoughtworks University -- Batch 95}{\faCalendar \space May 2026 -- May 2027}{Associate Full-Stack Developer (Graduate Program)}{\faMapMarker \space Pune, India / Remote}
-\vspace{-1.6em}
-\begin{itemize}
-\setlength\itemsep{-0.3em}
-    \item Selected for a 1-year intensive graduate program covering CI/CD, pair programming, and \textbf{Test-Driven Development (TDD)}.
-    \item Delivered features for a full-stack event-scheduling application, using \textbf{Java}, \textbf{Spring Boot}, \textbf{React}, and \textbf{TypeScript}, with \textbf{JUnit}, \textbf{Jest}, \textbf{React Testing Library}, and \textbf{Cypress} for test coverage.
-    \item Built and maintained \textbf{CI/CD} pipelines with GitHub Actions and containerized services with \textbf{Docker}.
-    \item Led, facilitated, and participated in Agile ceremonies (Scrum, XP, Kanban) using Jira and Figma.
-    \item Completed introductory sessions on \textbf{Kafka} and \textbf{Kubernetes (K8s)} during the in-person term in Pune, India.
-\end{itemize}
-
-\section*{Education}
-\vspace{0.6em}
-\entry{Federal Institute of Sergipe (IFS)}{\faCalendar \space Feb 2024 -- Present (4th Semester)}{Technologist in Systems Analysis and Development}{\faMapMarker \space Aracaju, Sergipe}
-
-\section*{Certifications}
-\vspace{0.6em}
-
-\entry{AWS Certified Cloud Practitioner}{\faCalendar \space Jul 2026 -- Jul 2029}{Amazon Web Services (AWS)}{}
-\vspace{-1.6em}
-\begin{itemize}
-\setlength\itemsep{-0.3em}
-    \item Foundational certification covering AWS Cloud concepts, core services, security, architecture, pricing, and support.
+    \item Developed \todo{what} for \todo{who or which problem} with \todo{technologies}.
+    \item Automated \todo{process}, including \todo{main rules or technical challenge}.
+    \item Covered \todo{critical parts} with \todo{types of tests} to \todo{result}.
+    \item \textbf{Tech stack:} \todo{technologies}.
 \end{itemize}
 
 \section*{Technical Skills}
-\vspace{0.6em}
-\noindent \textbf{Languages \& Frameworks:} \textbf{Java}, \textbf{Spring Boot}, Spring Framework, \textbf{TypeScript}, \textbf{Kotlin}, JavaScript, React, Python, Django, SQL \\
-\noindent \textbf{Principles \& Practices:} \textbf{Object-Oriented Design (OOD)}, \textbf{SOLID}, \textbf{Test-Driven Development (TDD)}, \textbf{CI/CD}, Agile Methodologies, RESTful API Design \\
-\noindent \textbf{Testing:} \textbf{JUnit}, \textbf{Cypress}, \textbf{React Testing Library}, Jest \\
-\noindent \textbf{Cloud \& DevOps:} \textbf{AWS}, \textbf{Docker}, \textbf{Kubernetes (K8s)}, GitHub Actions \\
-\noindent \textbf{Databases \& Tools:} PostgreSQL, SQL Server, Git, GitHub, IntelliJ IDEA, VS Code \\
-\noindent \textbf{Languages (Human):} Portuguese (Native), English (Advanced), Spanish (Intermediate)
+% Use os termos exatos da vaga, só para o que você realmente domina
+\skill{Languages}{\todo{Language}, \todo{Language}, \todo{Language} (Basic)}
+\skill{Backend}{\todo{frameworks and libraries}}
+\skill{Frontend}{\todo{frameworks and libraries}}
+\skill{Testing}{\todo{tools and practices}}
+\skill{Cloud \& DevOps}{\todo{cloud, containers, CI/CD}}
+\skill{Data \& Messaging}{\todo{databases, messaging}}
+\skill{APIs \& Security}{\todo{standards, authentication}}
+\skill{Tools \& Methodologies}{\todo{tools, agile methods}}
 
-\section*{Soft Skills}
-\vspace{0.6em}
-\noindent Collaboration \& Pair Programming, Fast Learner \& Knowledge Sharing, Resilience in Ambiguity, Openness to Feedback, Problem-Solving, Product-Oriented Mindset.
+\section*{Education}
+\entry{\todo{Degree}}{\todo{Mon YYYY} - \todo{Mon YYYY} (Expected)}{\todo{Institution}}{\todo{City, State, Country}}
+
+\section*{Certifications \& Languages}
+\cert{\todo{Certification (code)}}{\todo{Issuer}}{\todo{Mon YYYY} - \todo{Mon YYYY}}
+\cert{English: \todo{Level}}{\todo{Test or issuer}}{\todo{Mon YYYY}}
+\textbf{\todo{Native language}:} Native
 
 \end{document}
